@@ -1869,7 +1869,7 @@
 
     // ① 降ってきて積み上がる気分タグ。積み上がったら2〜3個が順に光る。タップで光り、つかんで投げられる
     const MoodStage = (() => {
-      const words = ['少し疲れた', '思い出に浸りたい', '恋したい...', '優しくされたい', '温もりを感じたい', '懐かしい', '誰かに会いたい', '現実逃避したい'];
+      const words = ['少し疲れた', '思い出に浸りたい', '恋したい...', '優しくされたい', '温もりを感じたい', '懐かしい', '誰かに会いたい', '現実逃避したい', 'ホッとしたい', 'ぼーっとしたい', 'エモい', '泣きたい'];
       const stage = document.getElementById('intro-stage-mood');
       let engine = null, items = [], raf = 0, timers = [], grab = null, last = 0, quietSince = 0;
 
@@ -1960,7 +1960,7 @@
           Matter.Bodies.rectangle(W / 2, -150, W * 3, 60, wall),
         ]);
         const room = H < 190 ? 5 : H < 240 ? 6 : words.length;
-        stage.classList.toggle('compact', H < 240);
+        stage.classList.toggle('compact', H < 280);
         const order = words.map(w => w).sort(() => Math.random() - 0.5).slice(0, room);
         items = order.map(word => {
           const el = document.createElement('div');

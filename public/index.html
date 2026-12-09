@@ -606,6 +606,7 @@
     .intro-tag:hover { background: rgba(62, 65, 77, 0.95); transform: none; }
     .intro-tag.dragging { cursor: grabbing; }
     .compact .intro-tag { font-size: 0.8rem; padding: 0.42rem 0.85rem; }
+    .tiny .intro-tag { font-size: 0.72rem; padding: 0.34rem 0.7rem; }
     .intro-tag.selected {
       background: var(--accent-color); color: #1E2024; border-color: var(--accent-color); font-weight: 700;
       box-shadow: 0 0 18px rgba(226, 207, 124, 0.55), 0 6px 18px rgba(226, 207, 124, 0.3);
@@ -1959,8 +1960,9 @@
           Matter.Bodies.rectangle(W + 30, H / 2 - 200, 60, H + 600, wall),
           Matter.Bodies.rectangle(W / 2, -150, W * 3, 60, wall),
         ]);
-        const room = H < 190 ? 5 : H < 240 ? 6 : words.length;
+        const room = H < 150 ? 8 : words.length;
         stage.classList.toggle('compact', H < 280);
+        stage.classList.toggle('tiny', H < 250);
         const order = words.map(w => w).sort(() => Math.random() - 0.5).slice(0, room);
         items = order.map(word => {
           const el = document.createElement('div');
